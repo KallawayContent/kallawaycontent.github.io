@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Kallaway AI tools</title>
-<meta name="description" content="Free tools for creators that run on your own computer with Codex: the Visual Style Builder and the Style Build Out.">
+<meta name="description" content="Free tools for creators that run on your own computer with Codex: Build Your Visual Layout and Build Your Content Aesthetic.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=Inter+Tight:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#07070a;--panel:#111116;--ink:#f3eee6;--dim:#9a948a;--line:rgba(243,238,230,.14)}
 *{box-sizing:border-box}
@@ -14,12 +14,12 @@ html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:17
 body{background:radial-gradient(1200px 700px at 50% -10%,rgba(243,238,230,.08),transparent 70%),var(--bg)}
 main{max-width:1060px;margin:0 auto;padding:14vh 24px 80px}
 .kick{color:var(--dim);font-weight:500;letter-spacing:.04em;font-size:14px;margin:0 0 14px;text-align:center}
-h1{font:400 clamp(46px,7vw,84px)/1 "Instrument Serif",Georgia,serif;letter-spacing:-.02em;margin:0 0 16px;text-align:center}
+h1{font:600 clamp(44px,6.4vw,80px)/1 "Space Grotesk","Inter Tight",sans-serif;letter-spacing:-.045em;margin:0 0 16px;text-align:center}
 .lead{color:var(--dim);font-size:20px;text-align:center;max-width:44ch;margin:0 auto 56px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
 .card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:30px;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
 .card:hover{transform:translateY(-3px);border-color:rgba(243,238,230,.3)}
-.card h2{font:400 38px/1.05 "Instrument Serif",Georgia,serif;margin:0 0 10px}
+.card h2{font:600 32px/1.05 "Space Grotesk","Inter Tight",sans-serif;letter-spacing:-.035em;margin:0 0 12px}
 .card .what{color:var(--dim);margin:0 0 22px;flex:1}
 .tag{display:inline-block;font-size:13px;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:3px 10px;margin:0 0 16px;align-self:flex-start}
 .btns{display:flex;gap:10px;flex-wrap:wrap}
@@ -36,24 +36,26 @@ button,a.b{font:500 15px "Inter Tight";border-radius:999px;padding:11px 20px;cur
   <div class="grid">
     <section class="card">
       <span class="tag">Style analysis</span>
-      <h2>Visual Style Builder</h2>
+      <h2>Build Your Visual Layout</h2>
       <p class="what">Drop in a short-form video and see its visual style taken apart: layout, B-roll, subtitles, pace, motion, framing and colour. Save the parts you like and build your own style guide.</p>
       <div class="btns">
-        <button class="main" data-line="Install the Visual Style Builder from https://github.com/KallawayContent/visual-style-builder and open it. Follow its AGENT_SETUP.md (on a Mac: no git, use the install line).">Copy the line for Codex</button>
+        <a class="b main" href="visual-style-builder/">Open</a>
+        <button data-line="Install the Visual Style Builder from https://github.com/KallawayContent/visual-style-builder and open it. Follow its AGENT_SETUP.md (on a Mac: no git, use the install line).">Copy the line for Codex</button>
         <a class="b" href="https://github.com/KallawayContent/visual-style-builder" target="_blank" rel="noopener">See the code</a>
       </div>
     </section>
     <section class="card">
       <span class="tag">Style builder</span>
-      <h2>Style Build Out</h2>
+      <h2>Build Your Content Aesthetic</h2>
       <p class="what">Swipe through real styles to find the look of your B-roll. Then get hundreds of images and videos in that look, ready to download, and send your style to ChatGPT.</p>
       <div class="btns">
         <a class="b main" href="style-build-out/">Open</a>
         <button data-line="Read https://github.com/KallawayContent/style-build-out/blob/main/AGENTS.md and follow it to install the Style Build Out on this computer and open it.">Copy the line for Codex</button>
+        <a class="b" href="https://github.com/KallawayContent/style-build-out" target="_blank" rel="noopener">See the code</a>
       </div>
     </section>
   </div>
-  <p class="foot">Free. All you need is ChatGPT. Tested on Mac and Windows. <a href="https://openai.com/codex/" target="_blank" rel="noopener" style="color:var(--dim)">What is Codex?</a></p>
+  <p class="foot">Free to use. All you need is ChatGPT (a free account works). Runs on Mac and Windows. <a href="https://openai.com/codex/" target="_blank" rel="noopener" style="color:var(--dim)">What is Codex?</a></p>
 </main>
 <script>
 document.querySelectorAll('button[data-line]').forEach(b => b.addEventListener('click', async () => {
