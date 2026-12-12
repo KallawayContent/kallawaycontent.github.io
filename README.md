@@ -2,5 +2,5 @@
 
 The home page of kallawayai.com (GitHub Pages): links to the free tools.
 
-- [Visual Style Builder](https://github.com/KallawayContent/visual-style-builder): a video's visual style taken apart.
-- [Style Build Out](https://github.com/KallawayContent/style-build-out): find the look of your B-roll and get assets in it (its page: kallawayai.com/style-build-out).
+- Build Your Visual Layout (kallawayai.com/visual-layout, code: [visual-style-builder](https://github.com/KallawayContent/visual-style-builder)): a video's visual style taken apart.
+- Build Your Visual Aesthetic (kallawayai.com/visual-aesthetic, code: [style-build-out](https://github.com/KallawayContent/style-build-out)): find the look of your B-roll and get assets in it.
