@@ -11,13 +11,33 @@
 :root{--bg:#07070a;--panel:#111116;--ink:#f3eee6;--dim:#9a948a;--line:rgba(243,238,230,.14)}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:var(--bg);color:var(--ink);font:17px/1.55 "Inter Tight",system-ui,sans-serif}
-body{background:radial-gradient(1200px 700px at 50% -10%,rgba(243,238,230,.08),transparent 70%),var(--bg)}
+body{background:var(--bg)}
+/* the background: a slow, tilted wall of B-roll from both tools, coloured light over it, dark in the middle so the cards read */
+.bgwall{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.wall{position:absolute;left:50%;top:50%;width:150vw;height:190vh;display:flex;gap:14px;justify-content:center;
+  transform:translate(-50%,-50%) perspective(1800px) rotateX(24deg) rotateZ(-11deg);opacity:.5;filter:saturate(1.2) brightness(.74)}
+.wall .col{display:flex;flex-direction:column;gap:14px;width:12vw;min-width:120px;flex:none;animation:up 110s linear infinite}
+.wall .col:nth-child(even){animation-direction:reverse;animation-duration:130s}
+.wall img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:10px;display:block;background:#15141a}
+@keyframes up{from{transform:translateY(0)}to{transform:translateY(-50%)}}
+.tint{position:absolute;inset:0;overflow:hidden}
+.tint i{position:absolute;width:60vmax;height:60vmax;border-radius:50%;filter:blur(110px);opacity:.42;mix-blend-mode:screen}
+.tint i:nth-child(1){left:-18vmax;top:-26vmax;background:#c98a2e;animation:drift1 34s ease-in-out infinite alternate}
+.tint i:nth-child(2){right:-20vmax;top:-10vmax;background:#2f7a86;animation:drift2 40s ease-in-out infinite alternate}
+.tint i:nth-child(3){left:18vw;bottom:-36vmax;background:#9c3d5c;animation:drift1 46s ease-in-out infinite alternate-reverse}
+@keyframes drift1{to{transform:translate(12vw,8vh) scale(1.12)}}
+@keyframes drift2{to{transform:translate(-10vw,10vh) scale(.92)}}
+.shade{position:absolute;inset:0;background:radial-gradient(ellipse 58% 62% at 50% 52%,rgba(7,7,10,.9) 0%,rgba(7,7,10,.72) 48%,rgba(7,7,10,.32) 100%),
+  linear-gradient(180deg,rgba(7,7,10,.55) 0%,rgba(7,7,10,0) 22%,rgba(7,7,10,0) 78%,rgba(7,7,10,.7) 100%)}
+.grain{position:absolute;inset:0;opacity:.07;mix-blend-mode:overlay;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>")}
+main{position:relative;z-index:1}
+@media (prefers-reduced-motion: reduce){.wall .col,.tint i{animation:none}}
 main{max-width:1060px;margin:0 auto;padding:14vh 24px 80px}
 .kick{color:var(--dim);font-weight:500;letter-spacing:.04em;font-size:14px;margin:0 0 14px;text-align:center}
 h1{font:600 clamp(44px,6.4vw,80px)/1 "Space Grotesk","Inter Tight",sans-serif;letter-spacing:-.045em;margin:0 0 16px;text-align:center}
 .lead{color:var(--dim);font-size:20px;text-align:center;max-width:44ch;margin:0 auto 56px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
-.card{background:var(--panel);border:1px solid var(--line);border-radius:20px;padding:30px;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
+.card{background:rgba(17,17,22,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:20px;padding:30px;display:flex;flex-direction:column;transition:transform .25s,border-color .25s}
 .card:hover{transform:translateY(-3px);border-color:rgba(243,238,230,.3)}
 .card h2{font:600 32px/1.05 "Space Grotesk","Inter Tight",sans-serif;letter-spacing:-.035em;margin:0 0 12px}
 .card .what{color:var(--dim);margin:0 0 22px;flex:1}
@@ -29,6 +49,7 @@ button,a.b{font:500 15px "Inter Tight";border-radius:999px;padding:11px 20px;cur
 </style>
 </head>
 <body>
+<div class="bgwall" aria-hidden="true"><div class="wall" id="wall"></div><div class="tint"><i></i><i></i><i></i></div><div class="shade"></div><div class="grain"></div></div>
 <main>
   <p class="kick">KALLAWAYAI.COM</p>
   <h1>Free tools for creators</h1>
@@ -57,6 +78,23 @@ button,a.b{font:500 15px "Inter Tight";border-radius:999px;padding:11px 20px;cur
   </div>
   <p class="foot">Free to use. All you need is ChatGPT (a free account works). Runs on Mac and Windows. <a href="https://openai.com/codex/" target="_blank" rel="noopener" style="color:var(--dim)">What is Codex?</a></p>
 </main>
+<script src="/style-build-out/thumbs.js"></script>
+<script src="/style-build-out/cards.js"></script>
+<script>
+// the B-roll wall: pictures of both tools' looks (Pinterest links, loaded with no referrer), 9 columns that drift up and down
+(() => {
+  const big = u => u.replace('/236x/', '/474x/');
+  const P = [...(window.HERO_CARDS || []).map(c => c.src), ...(window.INTRO_THUMBS || []).map(big)];
+  if (!P.length) return;
+  const wall = document.getElementById('wall'), cols = 9, per = 8;
+  for (let c = 0; c < cols; c++) {
+    const col = document.createElement('div'); col.className = 'col';
+    const mine = Array.from({ length: per }, (_, k) => P[(c * 7 + k * 11) % P.length]);
+    [...mine, ...mine].forEach(u => { const im = new Image(); im.src = u; im.alt = ''; im.loading = 'lazy'; im.referrerPolicy = 'no-referrer'; im.decoding = 'async'; col.append(im); });
+    wall.append(col);
+  }
+})();
+</script>
 <script>
 document.querySelectorAll('button[data-line]').forEach(b => b.addEventListener('click', async () => {
   const t = b.textContent;
