@@ -1,0 +1,1 @@
+import{t as e}from"./jsx-runtime-BkSabwWG.js";var t=e(),n=()=>(0,t.jsx)(`p`,{className:`px-5 py-20`,children:`Insights not found.`});export{n as notFoundComponent};
