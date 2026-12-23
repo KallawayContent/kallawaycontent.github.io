@@ -231,8 +231,7 @@
         position: relative;
         margin: 0 auto;
       }
-      body[data-variant="a"] .player-halo::before,
-      body[data-variant="b"] .player-halo::before {
+      .player-halo::before {
         content: "";
         position: absolute;
         inset: -16px;
@@ -247,8 +246,7 @@
         z-index: -1;
         pointer-events: none;
       }
-      body[data-variant="a"] .player-wrap,
-      body[data-variant="b"] .player-wrap {
+      .player-wrap {
         border-color: rgba(143, 176, 244, 0.28);
         box-shadow:
           0 0 0 1px rgba(143, 176, 244, 0.14),
@@ -466,33 +464,33 @@
         }
       }
 
-      /* ===== VARIANT B: VIDEO LEFT OF CENTER, EVERYTHING ELSE TO THE RIGHT ===== */
-      body[data-variant="b"] .video-col {
+      /* ===== ROUND 2: VARIATIONS BUILT ON VIDEO LEFT, DETAILS RIGHT + SUBTLE GRID ===== */
+      .video-col {
         max-width: 436px;
       }
-      body[data-variant="b"] .player-wrap {
+      .player-wrap {
         width: min(100%, calc((100svh - 202px) * 9 / 16));
       }
-      body[data-variant="b"] .controls {
+      .controls {
         max-width: min(100%, 388px);
       }
-      body[data-variant="b"] .col-title,
-      body[data-variant="b"] .col-stats {
+      .col-title,
+      .col-stats {
         display: none;
       }
-      body[data-variant="b"] .right-stack-only {
+      .right-stack-only {
         display: flex;
         flex-direction: column;
         min-width: 0;
       }
-      body[data-variant="b"] .breakdown-under-video {
+      .breakdown-under-video {
         display: none;
       }
       @media (min-width: 860px) {
-        body[data-variant="b"] main {
+        main {
           max-width: 70rem;
         }
-        body[data-variant="b"] .stage {
+        .stage {
           min-height: calc(100svh - 115px);
           grid-template-columns: minmax(320px, 412px) minmax(0, 1fr);
           align-items: center;
@@ -502,32 +500,134 @@
           /* Nudges the pair slightly right so the video sits just left of center */
           padding-left: clamp(0rem, 4.5vw, 3.75rem);
         }
-        body[data-variant="b"] .video-col {
+        .video-col {
           margin: 0;
         }
-        body[data-variant="b"] .player-wrap,
-        body[data-variant="b"] .controls {
+        .player-wrap,
+        .controls {
           margin-left: 0;
           margin-right: 0;
         }
       }
-      body[data-variant="b"] .right-stack-only .metrics {
+      .right-stack-only .metrics {
         margin-top: 1.75rem;
         display: flex;
         flex-wrap: wrap;
         gap: 1.15rem 1.75rem;
         padding: 1.4rem 0;
       }
-      body[data-variant="b"] .right-stack-only .metric dd {
+      .right-stack-only .metric dd {
         font-size: 1.55rem;
       }
-      body[data-variant="b"] .right-stack-only .links-group {
+      .right-stack-only .links-group {
         margin-top: 1.5rem;
         gap: 0.85rem 1.5rem;
       }
-      body[data-variant="b"] .right-stack-only .breakdown-btn {
+      .right-stack-only .breakdown-btn {
         margin: 2rem 0 0;
         padding-left: 0;
+      }
+
+      /* --- B2: Editorial + Hook Quote + Single-Line Hairline Stats --- */
+      .hook-preview {
+        display: none;
+      }
+      body[data-variant="b2"] .hook-preview {
+        display: block;
+        margin: 1.5rem 0 0;
+        padding: 0.15rem 0 0.15rem 1.1rem;
+        border-left: 2px solid rgba(143, 176, 244, 0.55);
+      }
+      body[data-variant="b2"] .hook-preview-label {
+        color: var(--muted);
+        margin-bottom: 0.45rem;
+      }
+      body[data-variant="b2"] .hook-preview blockquote {
+        margin: 0;
+        font-family: var(--font-serif);
+        font-style: italic;
+        font-size: clamp(1.55rem, 2.3vw, 2.05rem);
+        line-height: 1.12;
+        color: var(--fg);
+      }
+      body[data-variant="b2"] .right-stack-only .metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(92px, 1fr));
+        gap: 1rem 0;
+        padding: 1.15rem 0;
+      }
+      body[data-variant="b2"] .right-stack-only .metric {
+        padding-right: 1rem;
+      }
+      @media (min-width: 860px) {
+        body[data-variant="b2"] .right-stack-only .metric:not(:first-child) {
+          border-left: 1px solid var(--border);
+          padding-left: 1rem;
+        }
+      }
+      body[data-variant="b2"] .right-stack-only .metric dd {
+        font-size: 1.35rem;
+      }
+
+      /* --- B3: Studio Glass Panel on the Right --- */
+      body[data-variant="b3"] .right-stack-only {
+        position: relative;
+        padding: 2rem 2rem 1.65rem;
+        border-radius: 1rem;
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.025) 100%);
+        border: 1px solid rgba(143, 176, 244, 0.16);
+        box-shadow:
+          inset 0 1px 0 rgba(255, 255, 255, 0.1),
+          0 24px 60px -24px rgba(0, 0, 0, 0.55);
+        backdrop-filter: blur(10px);
+      }
+      body[data-variant="b3"] .right-stack-only .metrics {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+        gap: 0.65rem;
+        border: 0;
+        padding: 0;
+        margin-top: 1.6rem;
+      }
+      body[data-variant="b3"] .right-stack-only .metric {
+        padding: 0.75rem 0.85rem;
+        border-radius: 0.55rem;
+        background: rgba(12, 16, 22, 0.45);
+        border: 1px solid rgba(255, 255, 255, 0.08);
+      }
+      body[data-variant="b3"] .right-stack-only .metric dd {
+        font-size: 1.35rem;
+      }
+      body[data-variant="b3"] .right-stack-only .links-group {
+        margin-top: 1.5rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--border);
+      }
+      body[data-variant="b3"] .right-stack-only .breakdown-btn {
+        margin-top: 1.35rem;
+      }
+
+      /* --- B4: Full-Height Video + Controls in the Right Rail --- */
+      .right-controls {
+        display: none;
+      }
+      @media (min-width: 860px) {
+        body[data-variant="b4"] .video-col .controls {
+          display: none;
+        }
+        body[data-variant="b4"] .player-wrap {
+          width: min(100%, calc((100svh - 142px) * 9 / 16));
+        }
+        body[data-variant="b4"] .stage {
+          grid-template-columns: minmax(340px, 434px) minmax(0, 1fr);
+        }
+        body[data-variant="b4"] .right-controls {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 0.6rem;
+          margin-top: 1.65rem;
+          max-width: 440px;
+        }
       }
 
       /* Below the fold: Breakdown */
@@ -660,14 +760,15 @@
       }
     </style>
   </head>
-  <body data-variant="a" data-grid="strong">
+  <body data-variant="b2" data-grid="normal">
     <!-- Top UI Lab Switcher -->
     <nav class="lab-bar" aria-label="UI layout versions">
-      <button type="button" class="lab-tab" data-set-variant="current" aria-pressed="false">Current</button>
-      <button type="button" class="lab-tab" data-set-variant="a" aria-pressed="true">A · Centered + Bigger &amp; Glow</button>
-      <button type="button" class="lab-tab" data-set-variant="b" aria-pressed="false">B · Video Left, Details Right</button>
+      <button type="button" class="lab-tab" data-set-variant="b1" aria-pressed="false">1 · Live Baseline</button>
+      <button type="button" class="lab-tab" data-set-variant="b2" aria-pressed="true">2 · Editorial + Hook Quote</button>
+      <button type="button" class="lab-tab" data-set-variant="b3" aria-pressed="false">3 · Studio Glass Card</button>
+      <button type="button" class="lab-tab" data-set-variant="b4" aria-pressed="false">4 · Tall Video + Controls Right</button>
       <span class="lab-sep" aria-hidden="true"></span>
-      <button type="button" class="lab-toggle" id="btn-grid" aria-pressed="true">Grid: Visible</button>
+      <button type="button" class="lab-toggle" id="btn-grid" aria-pressed="false">Grid: Subtle</button>
     </nav>
 
     <header>
@@ -886,9 +987,21 @@
 
         document.getElementById("col-title").innerHTML = titleBlock;
         document.getElementById("col-stats").innerHTML = metricsHtml(v) + linksHtml(v);
+        const hookPreview = v.hook
+          ? `<div class="hook-preview"><p class="eyebrow hook-preview-label">Opening hook</p><blockquote>“${v.hook}”</blockquote></div>`
+          : "";
+        const rightControls = `
+          <div class="right-controls">
+            <button type="button" class="btn btn-primary btn-action" onclick="nextVideo()">Shuffle</button>
+            <button type="button" class="btn btn-outline btn-action">Save</button>
+            <button type="button" class="btn btn-outline btn-action" onclick="nextVideo()">More like this</button>
+          </div>
+        `;
         document.getElementById("col-right-stack").innerHTML = `
           ${titleBlock}
+          ${hookPreview}
           ${metricsHtml(v)}
+          ${rightControls}
           ${linksHtml(v)}
           <button type="button" class="eyebrow breakdown-btn" onclick="scrollBreakdown()">
             Breakdown ${ARROW_DOWN}
@@ -939,13 +1052,16 @@
         document.getElementById("below-fold").scrollIntoView({ behavior: "smooth" });
       }
 
+      function nextVideo() {
+        index = (index + 1) % VIDEOS.length;
+        renderVideo();
+      }
+
       function setVariant(v) {
         document.body.dataset.variant = v;
         document.querySelectorAll("[data-set-variant]").forEach((btn) => {
           btn.setAttribute("aria-pressed", btn.dataset.setVariant === v ? "true" : "false");
         });
-        // Default grid per variant: Current = normal, A & B = visible
-        setGrid(v === "current" ? "normal" : "strong");
         history.replaceState(null, "", "#" + v);
       }
 
@@ -964,22 +1080,19 @@
         setGrid(document.body.dataset.grid === "strong" ? "normal" : "strong");
       });
       document.getElementById("btn-shuffle").addEventListener("click", () => {
-        index = (index + 1) % VIDEOS.length;
-        renderVideo();
+        nextVideo();
       });
       document.getElementById("btn-more").addEventListener("click", () => {
-        index = (index + 1) % VIDEOS.length;
-        renderVideo();
+        nextVideo();
       });
       window.addEventListener("keydown", (e) => {
         if (e.key === "ArrowRight") {
-          index = (index + 1) % VIDEOS.length;
-          renderVideo();
+          nextVideo();
         }
       });
 
       const initial = location.hash.replace("#", "");
-      if (["current", "a", "b"].includes(initial)) {
+      if (["b1", "b2", "b3", "b4"].includes(initial)) {
         setVariant(initial);
       }
       renderVideo();
